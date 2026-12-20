@@ -24,6 +24,7 @@ def problems(mutation: Mutation, root: pathlib.Path) -> list[str]:
     return (
         runners.dart_stale_names(mutation, root)
         + runners.weak_expects(mutation)
+        + runners.timed_expects(mutation)
         + runners.go_stale_names(mutation, root)
         + runners.rspec_stale_names(mutation, root)
         + runners.cargo_stale_names(mutation, root)
