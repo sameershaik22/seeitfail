@@ -11,6 +11,9 @@ below shows a mutation's `cmd` and `expect` lines. An `expect` text must
 appear in the output exactly as written, so leave out anything that changes
 from run to run, such as a test's duration.
 
+`check` also flags common failure-line formats when an expected text includes
+a measured duration. Keep the stable test name and leave the duration out.
+
 ## pytest
 
 ```text
