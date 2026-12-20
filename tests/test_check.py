@@ -29,6 +29,25 @@ def test_a_missing_file_is_stale(tmp_path):
     assert check.problems(mutation(file="gone.txt"), tmp_path) == ["file not found: gone.txt"]
 
 
+def test_check_flags_runner_failure_expectations_that_include_durations(tmp_path):
+    root = guarded(tmp_path)
+    timed = (
+        ("go test ./billing", "--- FAIL: TestRefundNeedsApproval (0.00s)"),
+        ("dotnet test", "Failed Refunds.Tests.RefundTest.NeedsApproval [137 ms]"),
+        ("dotnet test", "Failed Refunds.Tests.RefundTest.NeedsApproval [< 1 ms]"),
+        ("swift test", "Test Case 'RefundTests.testNeedsApproval' failed (0.001 seconds)."),
+        ("swift test", "✘ Test RefundTests.testNeedsApproval() failed after 0.001 seconds."),
+    )
+    for command, expected in timed:
+        sample = mutation(cmd=command, expect=(expected,))
+        assert check.problems(sample, root) == [
+            f'"{expected}" includes a test duration; leave the duration out'
+        ]
+
+    ordinary = mutation(cmd="pytest -q", expect=("expected 3, got 4",))
+    assert check.problems(ordinary, root) == []
+
+
 def _flutter(*expect: str):
     return mutation(
         "x",
