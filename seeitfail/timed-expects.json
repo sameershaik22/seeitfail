@@ -4,7 +4,7 @@
     {
       "name": "check does not flag duration-bearing failure expectations",
       "file": "src/seeitfail/check.py",
-      "old": "        + runners.timed_expects(mutation)\\n",
+      "old": "        + runners.timed_expects(mutation)\n",
       "new": "",
       "cmd": [
         "python",
