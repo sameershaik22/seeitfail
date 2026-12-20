@@ -49,6 +49,12 @@ FAILURE_MARKERS = ("not ok", "✖")
 
 _SWIFT_XCTEST_FAILURE = re.compile(r"^\s*Test Case '.+' failed \([^)]+\)\.$")
 _SWIFT_TESTING_FAILURE = re.compile(r"^\s*✘ Test .+ failed after .+\.$")
+_TIMED_EXPECTATIONS = (
+    re.compile(r"^--- FAIL: .+ \(\d+(?:\.\d+)?s\)$"),
+    re.compile(r"^Failed .+ \[(?:<\s*)?\d+(?:\.\d+)?\s*ms\]$"),
+    re.compile(r"^Test Case '.+' failed \(\d+(?:\.\d+)? seconds?\)\.$"),
+    re.compile(r"^✘ Test .+ failed after \d+(?:\.\d+)? seconds?\.$"),
+)
 _PHPUNIT_FAILURE = re.compile(
     r"^\s*\d+\)\s+[\w\\]+::\w+"
     r'(?: with data set (?:#\d+|".*")(?: \(.*\))?|(?:#\d+|@.+) with data \(.*\))?\s*$'
@@ -276,6 +282,15 @@ def weak_expects(mutation: Mutation) -> list[str]:
     return [
         'no "expect" text ends with " [E]", and a test\'s name alone can be printed '
         "when the test merely starts"
+    ]
+
+
+def timed_expects(mutation: Mutation) -> list[str]:
+    """Expected runner failure lines that include a duration that changes between runs."""
+    return [
+        f'"{text}" includes a test duration; leave the duration out'
+        for text in mutation.expect
+        if any(pattern.fullmatch(text) for pattern in _TIMED_EXPECTATIONS)
     ]
 
 
