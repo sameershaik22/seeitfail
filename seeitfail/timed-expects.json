@@ -1,0 +1,23 @@
+{
+  "about": "A measured test duration makes an otherwise valid failure expectation brittle across runs.",
+  "mutations": [
+    {
+      "name": "check does not flag duration-bearing failure expectations",
+      "file": "src/seeitfail/check.py",
+      "old": "        + runners.timed_expects(mutation)\\n",
+      "new": "",
+      "cmd": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_check.py::test_check_flags_runner_failure_expectations_that_include_durations"
+      ],
+      "expect": [
+        "FAILED tests/test_check.py::test_check_flags_runner_failure_expectations_that_include_durations"
+      ]
+    }
+  ]
+}
